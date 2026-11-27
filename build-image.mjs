@@ -4,409 +4,302 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const REGION_COLORS = {
-  NAM: '#1D4ED8',      // North America (4)
-  MIDEAST: '#B45309',  // Middle East (5)
-  EUR: '#1E3A8A',      // Europe (8)
-  RUKR: '#991B1B',     // Russia & Ukraine (2)
-  SSAF: '#047857',     // Sub-Saharan Africa (4)
-  EASIA: '#7C2D12',    // East Asia (4)
-  SSEASIA: '#0F766E',  // South & SE Asia (4)
-  NAF: '#A16207',      // North Africa (2)
-  LATAM: '#6D28D9',    // Latin America & Caribbean (3)
-  OCORB: '#0369A1',    // Oceania & Orbit (3)
+const RC = {
+  NAM: '#1D4ED8',      // N. America
+  LATAM: '#6D28D9',    // Latin Am. & Carib.
+  EUR: '#1E3A8A',      // Europe
+  RUKR: '#991B1B',     // Russia & Ukraine
+  MIDEAST: '#B45309',  // Middle East
+  NAF: '#A16207',      // North Africa
+  SSAF: '#047857',     // Sub-Saharan Africa
+  EASIA: '#7C2D12',    // East Asia
+  SSEASIA: '#0F766E',  // South & SE Asia
+  OCORB: '#0369A1',    // Oceania & Orbit
 };
 
-const REGIONS_BAR = [
-  { label: 'EUROPE 8', color: REGION_COLORS.EUR },
-  { label: 'MIDDLE EAST 5', color: REGION_COLORS.MIDEAST },
-  { label: 'N. AMERICA 4', color: REGION_COLORS.NAM },
-  { label: 'EAST ASIA 4', color: REGION_COLORS.EASIA },
-  { label: 'S. & SE ASIA 4', color: REGION_COLORS.SSEASIA },
-  { label: 'SUB-SAHARAN 4', color: REGION_COLORS.SSAF },
-  { label: 'LATIN AM. & CARIB. 3', color: REGION_COLORS.LATAM },
-  { label: 'OCEANIA & ORBIT 3', color: REGION_COLORS.OCORB },
-  { label: 'RUSSIA–UKRAINE 2', color: REGION_COLORS.RUKR },
-  { label: 'N. AFRICA 2', color: REGION_COLORS.NAF },
+function tagCss(st) {
+  if (st === 'OFFICIAL') return 'background:#065F46;color:#FFFFFF;';
+  if (st === 'CONFIRMED') return 'background:#1E40AF;color:#FFFFFF;';
+  if (st === 'REPORTED') return 'background:#92400E;color:#FFFFFF;';
+  return 'background:#991B1B;color:#FFFFFF;';
+}
+
+const HEROES = [
+  {
+    id: '01',
+    num: 1,
+    color: RC.NAM,
+    place: 'UNITED STATES · WEATHER',
+    tag: 'CONFIRMED',
+    title: 'Storm blacks out 900,000+',
+    body: 'Thanksgiving gales up to 60 mph and coastal floods cut power from Virginia to New Jersey and disrupt 1,300+ flights, leaving NYC’s 100th parade route empty.',
+    why: 'Busiest US travel holiday hit; parade moved to Saturday',
+    src: 'CBS · Guardian · WaPo',
+    svg: `<svg viewBox="0 0 326 98" width="100%" height="98" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0B192C"/>
+          <stop offset="100%" stop-color="#1E3E62"/>
+        </linearGradient>
+      </defs>
+      <rect width="326" height="98" fill="url(#sky1)"/>
+      <!-- Snow/flood ground -->
+      <path d="M0 80 Q90 73 180 81 T326 78 L326 98 L0 98 Z" fill="#CBD5E1"/>
+      <path d="M0 87 Q120 82 326 88 L326 98 L0 98 Z" fill="#94A3B8"/>
+      <!-- Darkened suburban house & NYC skyline -->
+      <rect x="16" y="34" width="28" height="48" fill="#0F172A"/>
+      <rect x="48" y="20" width="34" height="62" fill="#172554"/>
+      <rect x="86" y="40" width="26" height="42" fill="#0F172A"/>
+      <polygon points="124,54 156,34 188,54" fill="#334155"/>
+      <rect x="130" y="54" width="52" height="27" fill="#1E293B"/>
+      <rect x="142" y="61" width="10" height="9" fill="#0F172A"/>
+      <rect x="160" y="61" width="10" height="9" fill="#38BDF8" opacity="0.25"/>
+      <!-- Leaning utility poles & snapped sparking cable -->
+      <line x1="228" y1="22" x2="218" y2="84" stroke="#E2E8F0" stroke-width="3.5"/>
+      <line x1="213" y1="29" x2="241" y2="33" stroke="#E2E8F0" stroke-width="2.5"/>
+      <line x1="292" y1="26" x2="286" y2="84" stroke="#CBD5E1" stroke-width="3"/>
+      <path d="M182 44 Q202 58 218 30" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+      <path d="M238 33 Q255 68 272 76" fill="none" stroke="#FDE047" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <polygon points="271,64 280,75 273,76 283,88 267,78 273,76" fill="#FACC15"/>
+      <!-- Driving gale rain streaks -->
+      <g stroke="#BAE6FD" stroke-width="1.4" opacity="0.6">
+        <line x1="42" y1="6" x2="24" y2="32"/><line x1="88" y1="8" x2="70" y2="34"/>
+        <line x1="136" y1="6" x2="118" y2="32"/><line x1="184" y1="9" x2="166" y2="35"/>
+        <line x1="256" y1="7" x2="238" y2="33"/><line x1="308" y1="10" x2="290" y2="36"/>
+        <line x1="112" y1="42" x2="96" y2="66"/><line x1="206" y1="46" x2="190" y2="70"/>
+      </g>
+      <rect x="148" y="74" width="170" height="18" rx="3" fill="#0F172A" opacity="0.92"/>
+      <text x="233" y="86" text-anchor="middle" fill="#FDE047" font-family="Arial,sans-serif" font-size="10.5" font-weight="800">900,000+ WITHOUT POWER</text>
+    </svg>`
+  },
+  {
+    id: '02',
+    num: 2,
+    color: RC.MIDEAST,
+    place: 'KUWAIT · MIDDLE EAST',
+    tag: 'CONFIRMED',
+    title: '2 Italians die in Kuwait',
+    body: 'A drone strike on an air-defence site kills two Italian Rheinmetall technicians and injures two others; Kuwait and Rome blame Iran, which denies involvement.',
+    why: 'Jazan Aramco refinery in Saudi Arabia also hit on Thursday',
+    src: 'BBC · Al Jazeera',
+    svg: `<svg viewBox="0 0 326 98" width="100%" height="98" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1A120B"/>
+          <stop offset="100%" stop-color="#4A2511"/>
+        </linearGradient>
+      </defs>
+      <rect width="326" height="98" fill="url(#sky2)"/>
+      <rect y="78" width="326" height="20" fill="#271C19"/>
+      <!-- Kuwait Towers iconic silhouette -->
+      <line x1="252" y1="18" x2="252" y2="78" stroke="#D6D3D1" stroke-width="3"/>
+      <circle cx="252" cy="39" r="9.5" fill="#0D9488" stroke="#CCFBF1" stroke-width="1"/>
+      <circle cx="252" cy="56" r="6.5" fill="#0F766E" stroke="#CCFBF1" stroke-width="0.8"/>
+      <line x1="274" y1="28" x2="274" y2="78" stroke="#D6D3D1" stroke-width="2.5"/>
+      <circle cx="274" cy="50" r="7.5" fill="#0D9488" stroke="#CCFBF1" stroke-width="0.9"/>
+      <line x1="291" y1="38" x2="291" y2="78" stroke="#A8A29E" stroke-width="2"/>
+      <!-- Air-defence radar dome & base -->
+      <rect x="44" y="60" width="66" height="18" rx="2" fill="#57534E"/>
+      <path d="M60 60 A18 18 0 0 1 96 60 Z" fill="#E7E5E4"/>
+      <line x1="78" y1="42" x2="78" y2="32" stroke="#F5F5F4" stroke-width="2.5"/>
+      <!-- Intercept arc + aerial burst + delta drone -->
+      <path d="M92 54 Q124 24 156 32" fill="none" stroke="#FDE047" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle cx="160" cy="32" r="18" fill="#F97316" opacity="0.38"/>
+      <polygon points="160,12 165,25 179,21 169,32 178,43 164,39 158,52 154,38 141,41 151,31 143,20 155,25" fill="#FACC15"/>
+      <polygon points="196,19 224,24 206,31" fill="#FB7185"/>
+      <rect x="136" y="74" width="182" height="18" rx="3" fill="#0F172A" opacity="0.92"/>
+      <text x="227" y="86" text-anchor="middle" fill="#FCA5A5" font-family="Arial,sans-serif" font-size="10.2" font-weight="800">2 RHEINMETALL STAFF KILLED</text>
+    </svg>`
+  },
+  {
+    id: '03',
+    num: 3,
+    color: RC.EUR,
+    place: 'BRUSSELS · EUROPE',
+    tag: 'OFFICIAL',
+    title: 'EU splits; De Cos gets ECB',
+    body: 'Leaders deadlock on the €1.58tn 2028–34 budget and a €45bn Ukraine loan after 12+ hours, but back Spain’s Pablo Hernández de Cos to succeed Lagarde.',
+    why: 'Sets eurozone chief from Feb 2027; budget pushed to Dec',
+    src: 'EU Council · FT · Reuters',
+    svg: `<svg viewBox="0 0 326 98" width="100%" height="98" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky3" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#172554"/>
+          <stop offset="100%" stop-color="#1E3A8A"/>
+        </linearGradient>
+      </defs>
+      <rect width="326" height="98" fill="url(#sky3)"/>
+      <!-- Fractured EU budget arc on left -->
+      <path d="M24 72 A58 24 0 0 1 108 52 L102 72 Z" fill="#60A5FA" opacity="0.38"/>
+      <path d="M118 52 A58 24 0 0 1 196 72 L124 72 Z" fill="#F87171" opacity="0.42"/>
+      <circle cx="110" cy="40" r="25" fill="none" stroke="#FACC15" stroke-width="3" stroke-dasharray="6 5.8"/>
+      <polyline points="109,14 105,28 114,38 107,54 112,66" fill="none" stroke="#EF4444" stroke-width="2.5"/>
+      <!-- ECB Euro monument on right -->
+      <rect x="218" y="16" width="90" height="54" rx="5" fill="#1D4ED8" stroke="#93C5FD" stroke-width="1.5"/>
+      <text x="263" y="42" text-anchor="middle" fill="#FACC15" font-family="Georgia,serif" font-size="24" font-weight="700">€ ECB</text>
+      <text x="263" y="60" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="10.5" font-weight="800">DE COS PICKED</text>
+      <rect x="140" y="74" width="178" height="18" rx="3" fill="#0F172A" opacity="0.92"/>
+      <text x="229" y="86" text-anchor="middle" fill="#FDE047" font-family="Arial,sans-serif" font-size="10.5" font-weight="800">€1.58TN &amp; €45BN DEFERRED</text>
+    </svg>`
+  }
+];
+
+const TILES = [
+  {
+    id: '04', num: 4, color: RC.RUKR, place: 'KYIV & ODESA', tag: 'OFFICIAL',
+    title: 'Russia fires 113 drones',
+    body: 'Ukraine downs 87 overnight; missiles wound 7 at a Kyiv mall and hit Black Sea grain ships. (Ukr. Air Force · NV)',
+    svg: `<svg viewBox="0 0 92 72" width="92" height="72"><rect width="92" height="72" rx="3" fill="#1E1B4B"/><rect x="8" y="36" width="32" height="36" fill="#312E81"/><circle cx="26" cy="32" r="9" fill="#F97316"/><circle cx="26" cy="32" r="5" fill="#FACC15"/><line x1="6" y1="8" x2="25" y2="30" stroke="#F87171" stroke-width="2.2" stroke-dasharray="4 2"/><path d="M46 54 L86 54 L81 65 L51 65 Z" fill="#64748B"/><rect x="56" y="46" width="18" height="8" fill="#FBBF24"/></svg>`
+  },
+  {
+    id: '05', num: 5, color: RC.EASIA, place: 'SEOUL', tag: 'OFFICIAL',
+    title: 'Korea rate up to 3.25%',
+    body: 'Bank of Korea votes 5–2 for a +25bp hike on AI chip export strength and sticky inflation. (BOK · Yonhap)',
+    svg: `<svg viewBox="0 0 92 72" width="92" height="72"><rect width="92" height="72" rx="3" fill="#FEF3C7"/><rect x="10" y="46" width="14" height="20" fill="#94A3B8"/><rect x="29" y="39" width="14" height="27" fill="#64748B"/><rect x="48" y="32" width="14" height="34" fill="#475569"/><rect x="67" y="18" width="15" height="48" fill="#C2410C"/><polyline points="16,40 36,33 55,26 74,13" fill="none" stroke="#991B1B" stroke-width="2.8"/><polygon points="74,9 81,16 70,17" fill="#991B1B"/></svg>`
+  },
+  {
+    id: '06', num: 6, color: RC.MIDEAST, place: 'DEIR AL-BALAH', tag: 'OFFICIAL',
+    title: 'Strike kills Hamas figure',
+    body: 'Israeli raid kills Khaled Abu Nada and his wife as Katz warns 1m Gazans face relocation. (Gov.il · CNN)',
+    svg: `<svg viewBox="0 0 92 72" width="92" height="72"><rect width="92" height="72" rx="3" fill="#292524"/><rect x="10" y="32" width="24" height="40" fill="#57534E"/><rect x="38" y="40" width="22" height="32" fill="#44403C"/><circle cx="35" cy="28" r="11" fill="#EA580C" opacity="0.85"/><circle cx="44" cy="19" r="9" fill="#78716C"/><polygon points="62,64 73,46 84,64" fill="#E7E5E4"/></svg>`
+  },
+  {
+    id: '07', num: 7, color: RC.SSEASIA, place: 'DHAKA BELT', tag: 'CONFIRMED',
+    title: '400 garment plants shut',
+    body: 'Bangladesh workers reject ৳17,000 pay floor, block two highways and clash with police. (Daily Star · TBS)',
+    svg: `<svg viewBox="0 0 92 72" width="92" height="72"><rect width="92" height="72" rx="3" fill="#CCFBF1"/><polygon points="8,64 8,36 24,26 24,36 40,26 40,36 56,26 56,64" fill="#1E293B"/><rect x="62" y="18" width="8" height="46" fill="#475569"/><rect x="18" y="45" width="28" height="11" rx="2" fill="#DC2626"/><line x1="22" y1="48" x2="42" y2="53" stroke="#FFF" stroke-width="2"/><circle cx="77" cy="40" r="9" fill="#94A3B8" opacity="0.7"/></svg>`
+  },
+  {
+    id: '08', num: 8, color: RC.EUR, place: 'LONDON', tag: 'OFFICIAL',
+    title: 'UK migration down to 77k',
+    body: 'ONS says net inflow in year to June fell from 204,000 to lowest non-COVID level since 1997. (ONS · Guardian)',
+    svg: `<svg viewBox="0 0 92 72" width="92" height="72"><rect width="92" height="72" rx="3" fill="#EFF6FF"/><rect x="14" y="16" width="20" height="48" fill="#1E3A8A"/><rect x="56" y="44" width="20" height="20" fill="#2563EB"/><path d="M38 22 L54 40" stroke="#DC2626" stroke-width="3"/><polygon points="56,42 47,41 54,34" fill="#DC2626"/></svg>`
+  },
+  {
+    id: '09', num: 9, color: RC.SSEASIA, place: 'BANGKOK', tag: 'CONFIRMED',
+    title: 'Refinery blast hurts nine',
+    body: 'Explosion and fire at Bangchak oil facility injure nine people, three critically. (AP · BBC)',
+    svg: `<svg viewBox="0 0 92 72" width="92" height="72"><rect width="92" height="72" rx="3" fill="#1E293B"/><rect x="12" y="34" width="20" height="32" rx="2" fill="#94A3B8"/><rect x="36" y="38" width="24" height="28" rx="2" fill="#CBD5E1"/><rect x="66" y="18" width="8" height="48" fill="#64748B"/><path d="M44 38 C36 16, 62 10, 56 34 C66 22, 72 34, 58 44 Z" fill="#F97316"/><circle cx="50" cy="32" r="7" fill="#FACC15"/></svg>`
+  },
+  {
+    id: '10', num: 10, color: RC.NAM, place: 'WASHINGTON', tag: 'OFFICIAL',
+    title: 'FCC clears 1m SpaceX sats',
+    body: 'Approves ‘Starmind’ orbital AI data-centre constellation despite debris warnings. (FCC · AFP)',
+    svg: `<svg viewBox="0 0 92 72" width="92" height="72"><rect width="92" height="72" rx="3" fill="#0B1120"/><path d="M0 72 Q46 34 92 72 Z" fill="#1D4ED8"/><path d="M8 52 Q46 12 84 52" fill="none" stroke="#60A5FA" stroke-width="1.8" stroke-dasharray="3 3"/><g fill="#FACC15"><circle cx="20" cy="36" r="3"/><circle cx="37" cy="26" r="3"/><circle cx="55" cy="26" r="3"/><circle cx="72" cy="36" r="3"/></g></svg>`
+  },
+  {
+    id: '11', num: 11, color: RC.SSAF, place: 'BISSAU', tag: 'OFFICIAL',
+    title: 'Junta delays vote to 2028',
+    body: 'Guinea-Bissau military rulers scrap Dec 2026 elections, extending transition two years. (Reuters · AJ)',
+    svg: `<svg viewBox="0 0 92 72" width="92" height="72"><rect width="92" height="72" rx="3" fill="#ECFDF5"/><rect x="12" y="16" width="44" height="42" rx="4" fill="#FFFFFF" stroke="#065F46" stroke-width="2"/><rect x="12" y="16" width="44" height="12" fill="#DC2626"/><line x1="18" y1="52" x2="50" y2="33" stroke="#DC2626" stroke-width="3"/><line x1="18" y1="33" x2="50" y2="52" stroke="#DC2626" stroke-width="3"/><path d="M60 38 L80 38" stroke="#065F46" stroke-width="3"/><polygon points="84,38 75,32 75,44" fill="#065F46"/></svg>`
+  },
+  {
+    id: '12', num: 12, color: RC.LATAM, place: 'BUENOS AIRES', tag: 'OFFICIAL',
+    title: 'Milei bars money printing',
+    body: 'Argentina’s Deputies pass BCRA charter reform banning central-bank deficit financing. (Al Jazeera)',
+    svg: `<svg viewBox="0 0 92 72" width="92" height="72"><rect width="92" height="72" rx="3" fill="#F5F3FF"/><polygon points="10,28 36,14 62,28" fill="#4C1D95"/><rect x="14" y="28" width="44" height="30" fill="#DDD6FE" stroke="#4C1D95" stroke-width="1.8"/><line x1="25" y1="28" x2="25" y2="58" stroke="#4C1D95" stroke-width="2.5"/><line x1="36" y1="28" x2="36" y2="58" stroke="#4C1D95" stroke-width="2.5"/><line x1="47" y1="28" x2="47" y2="58" stroke="#4C1D95" stroke-width="2.5"/><circle cx="71" cy="44" r="13" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.6"/><line x1="62" y1="53" x2="80" y2="35" stroke="#DC2626" stroke-width="2.6"/></svg>`
+  },
 ];
 
 const STATS = [
-  { num: '900k+', sub: 'US customers lose power in storm' },
-  { num: '2 Killed', sub: 'Italian defence staff in Kuwait' },
-  { num: '€1.58tn', sub: 'EU 2028–34 budget left unagreed' },
-  { num: '113', sub: 'Russian drones fired at Ukraine' },
-  { num: '12,021', sub: 'DR Congo Ebola cases (5,904 dead)' },
-  { num: '3.25%', sub: 'Bank of Korea rate (+25bp hike)' },
-];
-
-const TIMELINE = [
-  { t: '00:50', e: 'BOK 3.25%' },
-  { t: '04:20', e: 'Kyiv & Odesa hit' },
-  { t: '07:45', e: 'Bangkok blast' },
-  { t: '09:30', e: 'UK migration 77k' },
-  { t: '13:30', e: 'NYC 60mph gale' },
-  { t: '15:19', e: 'Kuwait 2 killed' },
-  { t: '18:27', e: 'ISS Progress 97' },
-  { t: '23:35', e: 'EU picks De Cos' },
-];
-
-function statusStyle(status) {
-  switch (status) {
-    case 'OFFICIAL': return 'background:#DCFCE7;color:#14532D;border:1px solid #86EFAC;';
-    case 'CONFIRMED': return 'background:#DBEAFE;color:#1E3A8A;border:1px solid #93C5FD;';
-    case 'REPORTED': return 'background:#FEF3C7;color:#78350F;border:1px solid #FCD34D;';
-    case 'CLAIM': return 'background:#FEE2E2;color:#7F1D1D;border:1px solid #FCA5A5;';
-    default: return 'background:#F1F5F9;color:#334155;border:1px solid #CBD5E1;';
-  }
-}
-
-const HERO_CARDS = [
-  {
-    num: 1,
-    regionColor: REGION_COLORS.NAM,
-    kicker: 'UNITED STATES · WEATHER & TRAVEL',
-    status: 'CONFIRMED',
-    headline: 'Thanksgiving storm blacks out 900,000+ across eastern US',
-    body: '60 mph gusts, heavy rain and inland snow topple lines from Virginia to New Jersey and disrupt 1,300+ flights, leaving New York’s 100th parade route empty after Wednesday’s historic move to Saturday.',
-    why: 'Hits peak US holiday travel; Philadelphia also moves parade off streets.',
-    source: 'CBS · Guardian · WaPo',
-    svg: `<svg viewBox="0 0 328 84" width="100%" height="84" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0F172A"/>
-          <stop offset="100%" stop-color="#1E3A5F"/>
-        </linearGradient>
-      </defs>
-      <rect width="328" height="84" fill="url(#g1)"/>
-      <rect x="12" y="34" width="26" height="50" fill="#111827"/>
-      <rect x="42" y="24" width="32" height="60" fill="#172554"/>
-      <rect x="78" y="40" width="28" height="44" fill="#0F172A"/>
-      <rect x="110" y="28" width="24" height="56" fill="#1E293B"/>
-      <rect x="48" y="32" width="5" height="6" fill="#FBBF24" opacity="0.85"/>
-      <rect x="57" y="46" width="5" height="6" fill="#FBBF24" opacity="0.5"/>
-      <ellipse cx="184" cy="52" rx="34" ry="14" fill="#DC2626"/>
-      <ellipse cx="184" cy="49" rx="27" ry="7.5" fill="#EF4444"/>
-      <line x1="158" y1="62" x2="150" y2="82" stroke="#E2E8F0" stroke-width="1.4"/>
-      <line x1="184" y1="66" x2="184" y2="82" stroke="#E2E8F0" stroke-width="1.4"/>
-      <line x1="210" y1="62" x2="218" y2="82" stroke="#E2E8F0" stroke-width="1.4"/>
-      <line x1="268" y1="22" x2="256" y2="84" stroke="#94A3B8" stroke-width="3.5"/>
-      <line x1="252" y1="28" x2="280" y2="32" stroke="#CBD5E1" stroke-width="2.2"/>
-      <path d="M 134 34 Q 198 52 254 29" fill="none" stroke="#64748B" stroke-width="1.3" stroke-dasharray="4 3"/>
-      <polygon points="280,32 288,45 282,46 291,59 277,48 282,47" fill="#FACC15"/>
-      <g stroke="#93C5FD" stroke-width="1.1" opacity="0.55">
-        <line x1="36" y1="6" x2="24" y2="26"/><line x1="72" y1="8" x2="60" y2="28"/>
-        <line x1="108" y1="5" x2="96" y2="25"/><line x1="148" y1="8" x2="136" y2="28"/>
-        <line x1="168" y1="22" x2="156" y2="39"/><line x1="230" y1="24" x2="218" y2="42"/>
-      </g>
-      <rect x="190" y="6" width="132" height="16" rx="3" fill="#991B1B"/>
-      <text x="256" y="17" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="9.2" font-weight="700">900,000+ WITHOUT POWER</text>
-      <rect x="8" y="65" width="136" height="14" rx="2" fill="#0F172A" opacity="0.9"/>
-      <text x="76" y="75" text-anchor="middle" fill="#FDE68A" font-family="Arial,sans-serif" font-size="8.4" font-weight="700">60 MPH GUSTS · 6TH AVE EMPTY</text>
-    </svg>`
-  },
-  {
-    num: 2,
-    regionColor: REGION_COLORS.MIDEAST,
-    kicker: 'KUWAIT · MIDDLE EAST · IRAN WAR',
-    status: 'CONFIRMED',
-    headline: 'Drone strike in Kuwait kills two Italian defence staff',
-    body: 'A drone attack hits an air-defence site in Kuwait, killing two Italian Rheinmetall technicians and injuring two others; Italy and Kuwait blame Iranian-made drones while Tehran denies any role.',
-    why: 'Widens Gulf war risk to European contractors as Jazan refinery is also hit.',
-    source: 'BBC · Al Jazeera',
-    svg: `<svg viewBox="0 0 328 84" width="100%" height="84" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1C1917"/>
-          <stop offset="100%" stop-color="#451A03"/>
-        </linearGradient>
-      </defs>
-      <rect width="328" height="84" fill="url(#g2)"/>
-      <rect y="68" width="328" height="16" fill="#292524"/>
-      <line x1="48" y1="24" x2="48" y2="68" stroke="#A8A29E" stroke-width="2.4"/>
-      <circle cx="48" cy="40" r="7" fill="#78716C"/>
-      <circle cx="48" cy="53" r="5" fill="#78716C"/>
-      <line x1="64" y1="32" x2="64" y2="68" stroke="#A8A29E" stroke-width="2"/>
-      <circle cx="64" cy="48" r="5.5" fill="#78716C"/>
-      <rect x="98" y="52" width="56" height="16" fill="#44403C"/>
-      <path d="M 111 52 A 15 15 0 0 1 141 52 Z" fill="#E7E5E4"/>
-      <line x1="126" y1="37" x2="126" y2="28" stroke="#E7E5E4" stroke-width="2"/>
-      <polygon points="242,27 268,31 252,37" fill="#FB7185"/>
-      <line x1="268" y1="29" x2="312" y2="23" stroke="#FDA4AF" stroke-width="1.3" stroke-dasharray="3 2"/>
-      <circle cx="192" cy="34" r="14" fill="#F97316" opacity="0.38"/>
-      <polygon points="192,18 196,29 208,26 199,35 207,44 195,40 190,51 187,39 176,42 184,33 177,24 188,29" fill="#FACC15"/>
-      <line x1="141" y1="48" x2="186" y2="35" stroke="#FDE047" stroke-width="1.6" stroke-dasharray="4 2"/>
-      <rect x="206" y="6" width="116" height="16" rx="3" fill="#991B1B"/>
-      <text x="264" y="17" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="9.2" font-weight="700">2 ITALIANS KILLED</text>
-      <rect x="176" y="65" width="146" height="14" rx="2" fill="#0F172A" opacity="0.9"/>
-      <text x="249" y="75" text-anchor="middle" fill="#FCA5A5" font-family="Arial,sans-serif" font-size="8.3" font-weight="700">RHEINMETALL SITE · IRAN DENIES</text>
-    </svg>`
-  },
-  {
-    num: 3,
-    regionColor: REGION_COLORS.EUR,
-    kicker: 'BRUSSELS · EUROPE · SUMMIT & ECB',
-    status: 'OFFICIAL',
-    headline: 'EU stalls on €1.58tn budget; Spain’s de Cos picked for ECB',
-    body: 'After 12+ hours in Brussels, EU leaders defer the 2028–34 budget and a €45bn Ukraine loan to December amid 3-nation holdouts, while backing Pablo Hernández de Cos to succeed Lagarde.',
-    why: 'Sets eurozone chief for Feb 2027 while leaving Kyiv’s 2027 EU money open.',
-    source: 'EU Council · FT · Reuters',
-    svg: `<svg viewBox="0 0 328 84" width="100%" height="84" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="328" height="84" fill="#172554"/>
-      <path d="M 24 66 A 64 22 0 0 1 118 50 L 112 66 Z" fill="#3B82F6" opacity="0.4"/>
-      <path d="M 128 50 A 64 22 0 0 1 214 66 L 134 66 Z" fill="#EF4444" opacity="0.4"/>
-      <circle cx="116" cy="38" r="23" fill="none" stroke="#FACC15" stroke-width="2.1" stroke-dasharray="5 5.2"/>
-      <circle cx="116" cy="38" r="12.5" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="1.5"/>
-      <line x1="116" y1="38" x2="116" y2="29" stroke="#0F172A" stroke-width="1.8"/>
-      <line x1="116" y1="38" x2="123" y2="41" stroke="#DC2626" stroke-width="1.8"/>
-      <rect x="236" y="25" width="84" height="38" rx="4" fill="#1E40AF" stroke="#60A5FA" stroke-width="1.2"/>
-      <text x="278" y="42" text-anchor="middle" fill="#FACC15" font-family="Georgia,serif" font-size="16" font-weight="700">€ ECB</text>
-      <text x="278" y="56" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="8.6" font-weight="700">DE COS PICKED</text>
-      <rect x="198" y="6" width="124" height="16" rx="3" fill="#B91C1C"/>
-      <text x="260" y="17" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="9" font-weight="700">NO DEAL ON €1.58TN</text>
-      <rect x="8" y="65" width="146" height="14" rx="2" fill="#0F172A" opacity="0.9"/>
-      <text x="81" y="75" text-anchor="middle" fill="#BFDBFE" font-family="Arial,sans-serif" font-size="8.4" font-weight="700">€45BN KYIV LOAN DEFERRED</text>
-    </svg>`
-  }
-];
-
-const GRID_CARDS = [
-  {
-    num: 4,
-    regionColor: REGION_COLORS.RUKR,
-    kicker: 'KYIV · ODESA · WAR',
-    status: 'OFFICIAL',
-    headline: 'Russia fires 113 drones; Kyiv mall & ships hit',
-    body: 'Ukraine downs 87 drones overnight; missiles wound 7 in Kyiv and hit Black Sea grain ships.',
-    source: 'Ukr. Air Force · NV',
-    svg: `<svg viewBox="0 0 190 54" width="100%" height="54"><rect width="190" height="54" fill="#1E1B4B"/><rect x="12" y="26" width="52" height="28" fill="#312E81"/><polygon points="36,18 43,29 29,29" fill="#F97316"/><circle cx="36" cy="24" r="7" fill="#FACC15" opacity="0.7"/><line x1="8" y1="6" x2="36" y2="23" stroke="#F87171" stroke-width="1.8" stroke-dasharray="3 2"/><path d="M 82 40 L 142 40 L 134 50 L 90 50 Z" fill="#475569"/><rect x="98" y="33" width="24" height="7" fill="#FBBF24"/><rect x="108" y="6" width="76" height="14" rx="2" fill="#991B1B"/><text x="146" y="16" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="8.5" font-weight="700">113 DRONES</text></svg>`
-  },
-  {
-    num: 5,
-    regionColor: REGION_COLORS.SSAF,
-    kicker: 'DR CONGO · HEALTH',
-    status: 'OFFICIAL',
-    headline: 'Congo Ebola outbreak passes 12,000 cases',
-    body: 'Bundibugyo-strain toll hits 12,021 cases and 5,904 deaths as clashes hinder aid workers.',
-    source: 'DRC Health · Xinhua',
-    svg: `<svg viewBox="0 0 190 54" width="100%" height="54"><rect width="190" height="54" fill="#ECFDF5"/><polygon points="16,48 48,18 80,48" fill="#FFFFFF" stroke="#047857" stroke-width="1.8"/><rect x="43" y="30" width="10" height="3.5" fill="#DC2626"/><rect x="46.2" y="26.8" width="3.5" height="10" fill="#DC2626"/><polyline points="92,42 114,38 136,29 162,16" fill="none" stroke="#DC2626" stroke-width="2.4"/><circle cx="162" cy="16" r="3.5" fill="#DC2626"/><rect x="98" y="6" width="86" height="14" rx="2" fill="#065F46"/><text x="141" y="16" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="8.5" font-weight="700">12,021 CASES</text></svg>`
-  },
-  {
-    num: 6,
-    regionColor: REGION_COLORS.MIDEAST,
-    kicker: 'DEIR AL-BALAH · WAR',
-    status: 'OFFICIAL',
-    headline: 'Israeli strike kills Hamas official Abu Nada',
-    body: 'Khaled Abu Nada and his wife die in Gaza raid as Israel Katz threatens to displace 1m Gazans.',
-    source: 'Gov.il · CNN · CNA',
-    svg: `<svg viewBox="0 0 190 54" width="100%" height="54"><rect width="190" height="54" fill="#292524"/><rect x="16" y="24" width="34" height="30" fill="#57534E"/><rect x="56" y="30" width="38" height="24" fill="#44403C"/><circle cx="52" cy="24" r="10" fill="#EA580C" opacity="0.8"/><circle cx="62" cy="16" r="8" fill="#78716C" opacity="0.8"/><polygon points="118,46 132,32 146,46" fill="#D6D3D1"/><polygon points="142,46 156,32 170,46" fill="#D6D3D1"/><rect x="96" y="6" width="88" height="14" rx="2" fill="#B45309"/><text x="140" y="16" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="8.5" font-weight="700">ABU NADA KILLED</text></svg>`
-  },
-  {
-    num: 7,
-    regionColor: REGION_COLORS.EASIA,
-    kicker: 'SEOUL · CENTRAL BANK',
-    status: 'OFFICIAL',
-    headline: 'Bank of Korea hikes key rate to 3.25%',
-    body: '5–2 vote lifts policy rate 25bp on chip-led export growth and sticky inflation pressures.',
-    source: 'BOK · Yonhap',
-    svg: `<svg viewBox="0 0 190 54" width="100%" height="54"><rect width="190" height="54" fill="#FFF7ED"/><rect x="18" y="34" width="18" height="16" fill="#94A3B8"/><rect x="42" y="30" width="18" height="20" fill="#64748B"/><rect x="66" y="26" width="18" height="24" fill="#475569"/><rect x="90" y="16" width="20" height="34" fill="#C2410C"/><polyline points="26,30 50,26 74,22 100,12" fill="none" stroke="#9A3412" stroke-width="2"/><rect x="104" y="6" width="80" height="14" rx="2" fill="#7C2D12"/><text x="144" y="16" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="8.5" font-weight="700">3.00% → 3.25%</text></svg>`
-  },
-  {
-    num: 8,
-    regionColor: REGION_COLORS.SSEASIA,
-    kicker: 'SAVAR & GAZIPUR · LABOUR',
-    status: 'CONFIRMED',
-    headline: '400 Bangladesh garment factories stay shut',
-    body: 'Workers rejecting Wednesday’s ৳17,000 pay floor block two highways; police fire tear gas.',
-    source: 'Daily Star · TBS',
-    svg: `<svg viewBox="0 0 190 54" width="100%" height="54"><rect width="190" height="54" fill="#F0FDFA"/><polygon points="14,50 14,28 34,20 34,28 54,20 54,28 74,20 74,50" fill="#334155"/><rect x="82" y="14" width="10" height="36" fill="#475569"/><circle cx="116" cy="36" r="10" fill="#94A3B8" opacity="0.65"/><circle cx="132" cy="32" r="12" fill="#CBD5E1" opacity="0.75"/><rect x="92" y="6" width="92" height="14" rx="2" fill="#0F766E"/><text x="138" y="16" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="8.5" font-weight="700">400 PLANTS SHUT</text></svg>`
-  },
-  {
-    num: 9,
-    regionColor: REGION_COLORS.NAM,
-    kicker: 'WASHINGTON · SPACE & AI',
-    status: 'OFFICIAL',
-    headline: 'FCC clears 1m SpaceX ‘Starmind’ satellites',
-    body: 'Authorises orbital AI data-centre network despite debris and astronomy interference warnings.',
-    source: 'FCC · AFP',
-    svg: `<svg viewBox="0 0 190 54" width="100%" height="54"><rect width="190" height="54" fill="#0B1120"/><path d="M 0 54 Q 95 22 190 54 Z" fill="#1D4ED8" opacity="0.55"/><path d="M 10 42 Q 95 8 180 42" fill="none" stroke="#60A5FA" stroke-width="1.2" stroke-dasharray="3 3"/><g fill="#FDE047"><circle cx="34" cy="28" r="2.2"/><circle cx="58" cy="21" r="2.2"/><circle cx="84" cy="18" r="2.5"/><circle cx="110" cy="19" r="2.2"/><circle cx="136" cy="24" r="2.2"/><circle cx="158" cy="32" r="2.2"/></g><rect x="96" y="6" width="88" height="14" rx="2" fill="#1D4ED8"/><text x="140" y="16" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="8.5" font-weight="700">UP TO 1M SATS</text></svg>`
-  },
-  {
-    num: 10,
-    regionColor: REGION_COLORS.SSEASIA,
-    kicker: 'BANGKOK · DISASTER',
-    status: 'CONFIRMED',
-    headline: 'Blast and fire hit Bangkok oil refinery',
-    body: 'Explosion at Bangchak Corporation facility injures at least nine people, three critically.',
-    source: 'AP · BBC',
-    svg: `<svg viewBox="0 0 190 54" width="100%" height="54"><rect width="190" height="54" fill="#1E293B"/><rect x="18" y="24" width="22" height="30" rx="2" fill="#94A3B8"/><rect x="46" y="28" width="26" height="26" rx="2" fill="#CBD5E1"/><rect x="80" y="14" width="7" height="40" fill="#64748B"/><path d="M 54 30 C 48 14, 72 8, 66 28 C 78 16, 86 28, 72 36 Z" fill="#F97316"/><circle cx="63" cy="26" r="6" fill="#FACC15"/><rect x="104" y="6" width="80" height="14" rx="2" fill="#B91C1C"/><text x="144" y="16" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="8.5" font-weight="700">9 HURT · 3 CRIT.</text></svg>`
-  },
-  {
-    num: 11,
-    regionColor: REGION_COLORS.NAF,
-    kicker: 'CAIRO · GIZA · JUSTICE',
-    status: 'OFFICIAL',
-    headline: 'Egypt arrests driver over 31-dead tanker fire',
-    body: 'Prosecutors detain motorist accused of speeding into fuel truck on Cairo’s Ring Road.',
-    source: 'Egypt Prosecutors · AFP',
-    svg: `<svg viewBox="0 0 190 54" width="100%" height="54" preserveAspectRatio="none"><rect width="190" height="54" fill="#FEFCE8"/><rect y="39" width="190" height="15" fill="#334155"/><line x1="10" y1="46.5" x2="180" y2="46.5" stroke="#FACC15" stroke-width="1.4" stroke-dasharray="6 5"/><rect x="16" y="25" width="44" height="13" rx="4" fill="#475569"/><rect x="62" y="27" width="14" height="11" rx="2" fill="#DC2626"/><rect x="86" y="20" width="8" height="19" fill="#78350F"/><rect x="78" y="16" width="24" height="7" rx="2" fill="#92400E"/><rect x="98" y="6" width="86" height="14" rx="2" fill="#A16207"/><text x="141" y="16" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="8.4" font-weight="700">DRIVER DETAINED</text></svg>`
-  },
-  {
-    num: 12,
-    regionColor: REGION_COLORS.SSAF,
-    kicker: 'BISSAU · POLITICS',
-    status: 'OFFICIAL',
-    headline: 'Guinea-Bissau junta delays vote to Nov 2028',
-    body: 'Military rulers postpone Dec 2026 presidential and legislative polls a year after coup.',
-    source: 'Reuters · Al Jazeera',
-    svg: `<svg viewBox="0 0 190 54" width="100%" height="54"><rect width="190" height="54" fill="#F8FAFC"/><rect x="18" y="18" width="44" height="30" rx="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/><rect x="18" y="18" width="44" height="9" fill="#DC2626"/><text x="40" y="40" text-anchor="middle" fill="#64748B" font-family="Arial" font-size="10" font-weight="700">2026</text><line x1="22" y1="44" x2="58" y2="29" stroke="#DC2626" stroke-width="2.2"/><text x="76" y="38" fill="#0F172A" font-family="Arial" font-size="13" font-weight="700">→ 2028</text><rect x="102" y="6" width="82" height="14" rx="2" fill="#047857"/><text x="143" y="16" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="8.5" font-weight="700">2-YEAR DELAY</text></svg>`
-  },
-  {
-    num: 13,
-    regionColor: REGION_COLORS.LATAM,
-    kicker: 'BUENOS AIRES · ECONOMY',
-    status: 'OFFICIAL',
-    headline: 'Argentina bars central-bank money printing',
-    body: 'Chamber of Deputies approves Milei’s BCRA charter reform banning deficit financing.',
-    source: 'Kompas · Al Jazeera',
-    svg: `<svg viewBox="0 0 190 54" width="100%" height="54"><rect width="190" height="54" fill="#F5F3FF"/><polygon points="16,22 46,10 76,22" fill="#4C1D95"/><rect x="20" y="22" width="52" height="24" fill="#DDD6FE" stroke="#4C1D95" stroke-width="1.4"/><line x1="30" y1="22" x2="30" y2="46" stroke="#4C1D95" stroke-width="2"/><line x1="46" y1="22" x2="46" y2="46" stroke="#4C1D95" stroke-width="2"/><line x1="62" y1="22" x2="62" y2="46" stroke="#4C1D95" stroke-width="2"/><circle cx="104" cy="33" r="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/><text x="104" y="37" text-anchor="middle" fill="#991B1B" font-family="Arial" font-size="11" font-weight="700">$</text><line x1="95" y1="42" x2="113" y2="24" stroke="#DC2626" stroke-width="2.2"/><rect x="98" y="6" width="86" height="14" rx="2" fill="#6D28D9"/><text x="141" y="16" text-anchor="middle" fill="#FFF" font-family="Arial" font-size="8.5" font-weight="700">BCRA CHARTER</text></svg>`
-  },
+  { num: '900,000+', label: 'US customers without power on Thanksgiving' },
+  { num: '113', label: 'Russian drones fired at Ukraine; 87 downed' },
+  { num: '3.25%', label: 'Bank of Korea key rate after +25bp hike' },
+  { num: '77,000', label: 'UK net migration, lowest since 1997' },
+  { num: '€45bn', label: 'EU loan for Kyiv deferred to December' },
 ];
 
 const DISPATCHES = [
-  // Column 1: 14–26
-  { n: 14, c: REGION_COLORS.EUR, city: 'Ibiza', text: 'Malta-flagged diesel tanker sinks off Spain; 1 crew dies, 16 saved', src: 'Reuters', st: 'OFFICIAL' },
-  { n: 15, c: REGION_COLORS.EUR, city: 'London', text: 'UK net migration falls to 77,000 in year to June, lowest since 1997', src: 'ONS', st: 'OFFICIAL' },
-  { n: 16, c: REGION_COLORS.EUR, city: 'Cambridge', text: 'Court convicts Anthony Williams of 14 attempted murders on LNER train', src: 'AP', st: 'OFFICIAL' },
-  { n: 17, c: REGION_COLORS.EUR, city: 'Paris', text: 'Appeals court upholds order for Gérard Depardieu to stand rape trial', src: 'AFP', st: 'OFFICIAL' },
-  { n: 18, c: REGION_COLORS.EUR, city: 'Belgrade', text: 'Serbian parliament sets presidential election for 27 December', src: 'AP', st: 'OFFICIAL' },
-  { n: 19, c: REGION_COLORS.EUR, city: 'London', text: 'RMT Tube drivers stage 24-hour walkout across Underground lines', src: 'TfL · RMT', st: 'CONFIRMED' },
-  { n: 20, c: REGION_COLORS.EUR, city: 'Geneva', text: 'Gukesh and Sindarov draw 60-move Game 3; World Chess tied 1½–1½', src: 'FIDE', st: 'OFFICIAL' },
-  { n: 21, c: REGION_COLORS.MIDEAST, city: 'Jazan', text: 'Projectile hits Saudi Aramco refinery, killing a Nepalese worker', src: 'CNN · AA', st: 'CONFIRMED' },
-  { n: 22, c: REGION_COLORS.MIDEAST, city: 'Yemen', text: 'Saudi-led coalition says airstrikes destroyed 50 Houthi military targets', src: 'AFP · AA', st: 'OFFICIAL' },
-  { n: 23, c: REGION_COLORS.MIDEAST, city: 'Hormuz', text: 'Iran’s IRGC says two tankers hit mines off Khasab, Oman; unverified', src: 'Tasnim', st: 'CLAIM' },
-  { n: 24, c: REGION_COLORS.MIDEAST, city: 'Beirut', text: 'Daylight shootout between minibus drivers kills two and wounds three', src: 'L’Orient', st: 'REPORTED' },
-  { n: 25, c: REGION_COLORS.NAM, city: 'New York', text: 'US Eldridge consortium agrees to buy sanctioned Lukoil’s foreign assets', src: 'AP', st: 'CONFIRMED' },
-  { n: 26, c: REGION_COLORS.NAM, city: 'Ottawa', text: 'Canadian government tables Bill C-43 to enact federal budget measures', src: 'Parl.ca', st: 'OFFICIAL' },
-  // Column 2: 27–39
-  { n: 27, c: REGION_COLORS.RUKR, city: 'S. Russia', text: 'Ukrainian long-range drones strike power and industrial sites in Russia', src: 'NV · KI', st: 'REPORTED' },
-  { n: 28, c: REGION_COLORS.SSAF, city: 'Nairobi', text: 'High Court blocks US-backed Laikipia Ebola quarantine site over secrecy', src: 'AP', st: 'OFFICIAL' },
-  { n: 29, c: REGION_COLORS.SSAF, city: 'Conakry', text: 'Guinea orders emergency clean-up across waste-choked capital districts', src: 'BBC', st: 'OFFICIAL' },
-  { n: 30, c: REGION_COLORS.NAF, city: 'Khartoum', text: 'Sudanese families return to ruined capital areas despite war damage', src: 'AFP', st: 'REPORTED' },
-  { n: 31, c: REGION_COLORS.EASIA, city: 'Pyongyang', text: 'Kim Jong Un tours nuclear sites, urges wider tactical nuke deployment', src: 'KCNA', st: 'OFFICIAL' },
-  { n: 32, c: REGION_COLORS.EASIA, city: 'Hong Kong', text: 'Vigils mark one year since Tai Po’s Wang Fuk Court fire killed 168', src: 'SCMP · JT', st: 'CONFIRMED' },
-  { n: 33, c: REGION_COLORS.EASIA, city: 'Beijing', text: 'China shuts 18+ golf courses, 10 in Beijing, in anti-graft clampdown', src: 'AFP', st: 'CONFIRMED' },
-  { n: 34, c: REGION_COLORS.SSEASIA, city: 'SE Asia', text: 'Nvidia halts AI server shipments to ID, MY, SG, TH & Brazil on US rule', src: 'FT', st: 'REPORTED' },
-  { n: 35, c: REGION_COLORS.SSEASIA, city: 'Mumbai', text: 'India marks 18 years since 26/11 attacks and 77th Constitution Day', src: 'PTI', st: 'OFFICIAL' },
-  { n: 36, c: REGION_COLORS.LATAM, city: 'Brasília', text: 'Brazil, China and Japan formally push back on US 14-partner tariff plan', src: 'AJ · JT', st: 'CONFIRMED' },
-  { n: 37, c: REGION_COLORS.LATAM, city: 'Port-au-Prince', text: 'WHO chief Tedros visits Haiti, pledges $1m emergency hospital aid', src: 'WHO', st: 'OFFICIAL' },
-  { n: 38, c: REGION_COLORS.OCORB, city: 'Tasmania', text: 'Flinders Island bushfire burns 15,000 ha and destroys at least 6 homes', src: 'ABC · Tas', st: 'OFFICIAL' },
-  { n: 39, c: REGION_COLORS.OCORB, city: 'ISS & Mahia', text: 'Roscosmos Progress 97 docks at ISS; Rocket Lab flies 101st Electron', src: 'NASA · RL', st: 'OFFICIAL' },
+  // Col 1: 13–24
+  { n: 13, c: RC.SSAF, city: 'DR Congo', text: 'WHO/DRC say Bundibugyo Ebola outbreak hit 12,021 cases', src: 'Xinhua', st: 'OFFICIAL' },
+  { n: 14, c: RC.NAF, city: 'Cairo', text: 'Prosecutors arrest driver over Ring Road 31-dead tanker fire', src: 'AFP', st: 'OFFICIAL' },
+  { n: 15, c: RC.EUR, city: 'Ibiza', text: 'Malta-flagged diesel tanker sinks off Spain; 1 dead, 16 saved', src: 'Reuters', st: 'OFFICIAL' },
+  { n: 16, c: RC.EUR, city: 'Cambridge', text: 'Anthony Williams guilty of 14 attempted train murders', src: 'AP', st: 'OFFICIAL' },
+  { n: 17, c: RC.EUR, city: 'Paris', text: 'Court upholds order for Gérard Depardieu to stand rape trial', src: 'AFP', st: 'OFFICIAL' },
+  { n: 18, c: RC.EUR, city: 'Belgrade', text: 'Serbia sets presidential vote for 27 Dec after Vučić exit', src: 'AP', st: 'OFFICIAL' },
+  { n: 19, c: RC.EUR, city: 'London', text: 'RMT Tube drivers stage 24-hour Underground strike', src: 'TfL', st: 'CONFIRMED' },
+  { n: 20, c: RC.EUR, city: 'Geneva', text: 'Gukesh–Sindarov World Chess Game 3 drawn; tied 1½–1½', src: 'FIDE', st: 'OFFICIAL' },
+  { n: 21, c: RC.MIDEAST, city: 'Jazan', text: 'Projectile hits Saudi Aramco refinery, killing Nepalese worker', src: 'CNN', st: 'CONFIRMED' },
+  { n: 22, c: RC.MIDEAST, city: 'Yemen', text: 'Saudi-led coalition says airstrikes hit 50 Houthi targets', src: 'AA', st: 'OFFICIAL' },
+  { n: 23, c: RC.MIDEAST, city: 'Hormuz', text: 'IRGC claims two tankers hit mines off Oman; unverified', src: 'Tasnim', st: 'CLAIM' },
+  { n: 24, c: RC.MIDEAST, city: 'Beirut', text: 'Minibus drivers’ street shootout kills two, wounds three', src: 'L’Orient', st: 'REPORTED' },
+  // Col 2: 25–36
+  { n: 25, c: RC.NAM, city: 'New York', text: 'US Eldridge group agrees to buy Lukoil’s foreign assets', src: 'AP', st: 'CONFIRMED' },
+  { n: 26, c: RC.NAM, city: 'Ottawa', text: 'Canada tables Bill C-43 to enact federal budget measures', src: 'Parl.ca', st: 'OFFICIAL' },
+  { n: 27, c: RC.RUKR, city: 'S. Russia', text: 'Ukrainian long-range drones hit Russian power sites', src: 'NV', st: 'REPORTED' },
+  { n: 28, c: RC.SSAF, city: 'Nairobi', text: 'High Court blocks US-backed Laikipia Ebola quarantine site', src: 'AP', st: 'OFFICIAL' },
+  { n: 29, c: RC.NAF, city: 'Khartoum', text: 'Sudanese families return to war-damaged capital districts', src: 'AFP', st: 'REPORTED' },
+  { n: 30, c: RC.EASIA, city: 'Pyongyang', text: 'Kim Jong Un tours nuclear sites, urges wider tactical nukes', src: 'KCNA', st: 'OFFICIAL' },
+  { n: 31, c: RC.EASIA, city: 'Hong Kong', text: 'Vigils mark 1 year since Wang Fuk Court fire killed 168', src: 'SCMP', st: 'CONFIRMED' },
+  { n: 32, c: RC.EASIA, city: 'Beijing', text: 'China shuts 18+ golf courses in renewed anti-graft drive', src: 'AFP', st: 'CONFIRMED' },
+  { n: 33, c: RC.SSEASIA, city: 'SE Asia', text: 'Nvidia halts AI server shipments to 4 ASEAN states & Brazil', src: 'FT', st: 'REPORTED' },
+  { n: 34, c: RC.SSEASIA, city: 'Mumbai', text: 'India marks 18 years since 26/11 and Constitution Day', src: 'PTI', st: 'OFFICIAL' },
+  { n: 35, c: RC.LATAM, city: 'Brasília & Haiti', text: 'Brazil protests US tariff plan; WHO’s Tedros gives Haiti $1m', src: 'AJ · WHO', st: 'OFFICIAL' },
+  { n: 36, c: RC.OCORB, city: 'Orbit & Tas.', text: 'Progress 97 docks at ISS; Flinders Island fire burns 15,000 ha', src: 'NASA · ABC', st: 'OFFICIAL' },
 ];
 
-// Wait: let's check #39 — make #39 strictly ISS Progress 97 OR Rocket Lab so zero items ever pair two events!
-DISPATCHES[25] = {
-  n: 39,
-  c: REGION_COLORS.OCORB,
-  city: 'Earth Orbit',
-  text: 'Roscosmos unpiloted Progress 97 cargo ship docks autonomously at ISS',
-  src: 'NASA',
-  st: 'OFFICIAL',
-};
-// And let's check Oceania & Orbit count: #38 Tasmania + #39 ISS Orbit -> if Oceania & Orbit = 3, where is the 3rd? Let's make #26 Mahia NZ Rocket Lab 101st Electron (or adjust region pill to N. AMERICA 4, OCEANIA & ORBIT 2, EUROPE 8, MIDDLE EAST 6? Wait: let's count exact colors in HERO_CARDS + GRID_CARDS + DISPATCHES!)
+// Keep single-event discipline on 35 & 36!
+DISPATCHES[22] = { n: 35, c: RC.LATAM, city: 'Brasília', text: 'Brazil, China & Japan formally protest US 14-nation tariff plan', src: 'AJ · JT', st: 'CONFIRMED' };
+DISPATCHES[23] = { n: 36, c: RC.OCORB, city: 'Earth Orbit', text: 'Roscosmos unpiloted Progress 97 cargo ship docks at ISS', src: 'NASA', st: 'OFFICIAL' };
+// And swap #26 Ottawa for Tasmania Flinders Island bushfire so Oceania & Orbit has 2 (Orbit + Tasmania) and N. America has 3!
+DISPATCHES[13] = { n: 26, c: RC.OCORB, city: 'Tasmania', text: 'Flinders Island bushfire burns 15,000 ha, destroys 6+ homes', src: 'ABC', st: 'OFFICIAL' };
 
-function verifyCounts() {
-  const counts = {};
-  for (const c of [...HERO_CARDS, ...GRID_CARDS]) {
-    counts[c.regionColor] = (counts[c.regionColor] || 0) + 1;
-  }
-  for (const d of DISPATCHES) {
-    counts[d.c] = (counts[d.c] || 0) + 1;
-  }
-  return counts;
-}
+const counts = {};
+for (const x of [...HEROES, ...TILES]) counts[x.color] = (counts[x.color] || 0) + 1;
+for (const d of DISPATCHES) counts[d.c] = (counts[d.c] || 0) + 1;
 
-const exactCounts = verifyCounts();
-const VERIFIED_REGIONS_BAR = [
-  { label: `EUROPE ${exactCounts[REGION_COLORS.EUR]}`, color: REGION_COLORS.EUR },
-  { label: `MIDDLE EAST ${exactCounts[REGION_COLORS.MIDEAST]}`, color: REGION_COLORS.MIDEAST },
-  { label: `N. AMERICA ${exactCounts[REGION_COLORS.NAM]}`, color: REGION_COLORS.NAM },
-  { label: `EAST ASIA ${exactCounts[REGION_COLORS.EASIA]}`, color: REGION_COLORS.EASIA },
-  { label: `S. & SE ASIA ${exactCounts[REGION_COLORS.SSEASIA]}`, color: REGION_COLORS.SSEASIA },
-  { label: `SUB-SAHARAN ${exactCounts[REGION_COLORS.SSAF]}`, color: REGION_COLORS.SSAF },
-  { label: `LATIN AM. & CARIB. ${exactCounts[REGION_COLORS.LATAM]}`, color: REGION_COLORS.LATAM },
-  { label: `RUSSIA–UKRAINE ${exactCounts[REGION_COLORS.RUKR]}`, color: REGION_COLORS.RUKR },
-  { label: `N. AFRICA ${exactCounts[REGION_COLORS.NAF]}`, color: REGION_COLORS.NAF },
-  { label: `OCEANIA & ORBIT ${exactCounts[REGION_COLORS.OCORB]}`, color: REGION_COLORS.OCORB },
+const REGION_PILLS = [
+  { label: `EUROPE ${counts[RC.EUR]}`, c: RC.EUR },
+  { label: `MID. EAST ${counts[RC.MIDEAST]}`, c: RC.MIDEAST },
+  { label: `E. ASIA ${counts[RC.EASIA]}`, c: RC.EASIA },
+  { label: `S/SE ASIA ${counts[RC.SSEASIA]}`, c: RC.SSEASIA },
+  { label: `N. AMER. ${counts[RC.NAM]}`, c: RC.NAM },
+  { label: `SUB-SAH. ${counts[RC.SSAF]}`, c: RC.SSAF },
+  { label: `RUS–UKR ${counts[RC.RUKR]}`, c: RC.RUKR },
+  { label: `LAT. AM. ${counts[RC.LATAM]}`, c: RC.LATAM },
+  { label: `N. AFR. ${counts[RC.NAF]}`, c: RC.NAF },
+  { label: `OCEANIA/ORBIT ${counts[RC.OCORB]}`, c: RC.OCORB },
 ];
+const total = Object.values(counts).reduce((a, b) => a + b, 0);
+console.log('v3 total stories:', total, REGION_PILLS.map(p => p.label).join(' | '));
 
-const totalStories = Object.values(exactCounts).reduce((a, b) => a + b, 0);
-console.log('Verified region sum:', totalStories, VERIFIED_REGIONS_BAR.map(r => r.label).join(' | '));
-
-function worldMapSvg() {
+function locatorMapSvg() {
   const pins = [
-    { n: 1, x: 68, y: 46, c: REGION_COLORS.NAM },      // Eastern US / NYC
-    { n: 9, x: 55, y: 53, c: REGION_COLORS.NAM },      // Washington
-    { n: 13, x: 84, y: 112, c: REGION_COLORS.LATAM },  // Buenos Aires
-    { n: 3, x: 124, y: 37, c: REGION_COLORS.EUR },     // Brussels
-    { n: 4, x: 145, y: 38, c: REGION_COLORS.RUKR },    // Kyiv / Odesa
-    { n: 12, x: 112, y: 74, c: REGION_COLORS.SSAF },   // Bissau
-    { n: 11, x: 141, y: 62, c: REGION_COLORS.NAF },    // Cairo
-    { n: 6, x: 151, y: 52, c: REGION_COLORS.MIDEAST }, // Gaza
-    { n: 2, x: 165, y: 58, c: REGION_COLORS.MIDEAST }, // Kuwait
-    { n: 5, x: 143, y: 88, c: REGION_COLORS.SSAF },    // DR Congo
-    { n: 8, x: 191, y: 62, c: REGION_COLORS.SSEASIA }, // Bangladesh
-    { n: 10, x: 202, y: 73, c: REGION_COLORS.SSEASIA },// Bangkok
-    { n: 7, x: 219, y: 46, c: REGION_COLORS.EASIA },   // Seoul
+    { n: 1, x: 58, y: 42, c: RC.NAM },
+    { n: 10, x: 46, y: 50, c: RC.NAM },
+    { n: 12, x: 74, y: 102, c: RC.LATAM },
+    { n: 8, x: 108, y: 31, c: RC.EUR },
+    { n: 3, x: 118, y: 36, c: RC.EUR },
+    { n: 4, x: 135, y: 36, c: RC.RUKR },
+    { n: 11, x: 101, y: 68, c: RC.SSAF },
+    { n: 6, x: 138, y: 50, c: RC.MIDEAST },
+    { n: 2, x: 151, y: 54, c: RC.MIDEAST },
+    { n: 7, x: 176, y: 56, c: RC.SSEASIA },
+    { n: 9, x: 187, y: 67, c: RC.SSEASIA },
+    { n: 5, x: 204, y: 42, c: RC.EASIA },
   ];
-  const dots = [
-    [119,45,REGION_COLORS.EUR],[120,33,REGION_COLORS.EUR],[136,43,REGION_COLORS.EUR],
-    [162,67,REGION_COLORS.MIDEAST],[172,62,REGION_COLORS.MIDEAST],[62,38,REGION_COLORS.NAM],
-    [154,86,REGION_COLORS.SSAF],[146,73,REGION_COLORS.NAF],[214,41,REGION_COLORS.EASIA],
-    [209,61,REGION_COLORS.EASIA],[205,47,REGION_COLORS.EASIA],[183,65,REGION_COLORS.SSEASIA],
-    [88,95,REGION_COLORS.LATAM],[72,66,REGION_COLORS.LATAM],[225,116,REGION_COLORS.OCORB],
-    [204,14,REGION_COLORS.OCORB]
-  ];
-  return `<svg viewBox="0 0 246 138" width="100%" height="138" xmlns="http://www.w3.org/2000/svg">
-    <rect width="246" height="138" rx="4" fill="#E8EEF5" stroke="#CBD5E1" stroke-width="1"/>
-    <line x1="0" y1="69" x2="246" y2="69" stroke="#CBD5E1" stroke-width="0.6" stroke-dasharray="2 2"/>
-    <line x1="123" y1="0" x2="123" y2="138" stroke="#CBD5E1" stroke-width="0.6" stroke-dasharray="2 2"/>
-    <!-- North America + Greenland -->
-    <path d="M 14 22 L 42 16 L 74 20 L 84 34 L 74 54 L 64 62 L 54 58 L 38 44 L 18 34 Z" fill="#C7D2FE" stroke="#64748B" stroke-width="0.65"/>
-    <path d="M 80 10 L 98 9 L 94 21 L 82 19 Z" fill="#CBD5E1" stroke="#64748B" stroke-width="0.55"/>
-    <!-- South America -->
-    <path d="M 68 68 L 94 75 L 99 95 L 86 125 L 77 121 L 71 92 Z" fill="#DDD6FE" stroke="#64748B" stroke-width="0.65"/>
-    <!-- Europe -->
-    <path d="M 114 21 L 154 18 L 160 36 L 146 46 L 116 45 Z" fill="#BFDBFE" stroke="#64748B" stroke-width="0.65"/>
-    <!-- Africa + Madagascar -->
-    <path d="M 111 50 L 151 50 L 161 72 L 150 112 L 135 113 L 126 86 L 109 72 Z" fill="#BBF7D0" stroke="#64748B" stroke-width="0.65"/>
-    <path d="M 157 96 L 161 95 L 160 106 L 156 105 Z" fill="#BBF7D0" stroke="#64748B" stroke-width="0.5"/>
-    <!-- Asia + Japan + Maritime SE Asia -->
-    <path d="M 154 20 L 232 22 L 236 52 L 214 76 L 192 75 L 176 64 L 155 63 Z" fill="#FED7AA" stroke="#64748B" stroke-width="0.65"/>
-    <path d="M 225 40 L 230 43 L 227 52 L 223 49 Z" fill="#FED7AA" stroke="#64748B" stroke-width="0.5"/>
-    <path d="M 196 80 L 218 81 L 216 87 L 195 86 Z" fill="#99F6E4" stroke="#64748B" stroke-width="0.5"/>
-    <!-- Australia + Tasmania + NZ -->
-    <path d="M 204 94 L 233 93 L 235 112 L 209 114 Z" fill="#BAE6FD" stroke="#64748B" stroke-width="0.65"/>
-    <circle cx="225" cy="118" r="2.2" fill="#BAE6FD" stroke="#64748B" stroke-width="0.5"/>
-    <path d="M 239 114 L 243 119 L 240 124 L 237 120 Z" fill="#BAE6FD" stroke="#64748B" stroke-width="0.5"/>
-    ${dots.map(([x,y,c]) => `<circle cx="${x}" cy="${y}" r="2.1" fill="${c}" opacity="0.8"/>`).join('')}
+  return `<svg viewBox="0 0 232 122" width="100%" height="122" xmlns="http://www.w3.org/2000/svg">
+    <rect width="232" height="122" rx="4" fill="#0F2439"/>
+    <path d="M12 20 L38 14 L68 18 L76 32 L66 50 L56 57 L46 52 L32 40 L14 30 Z" fill="#D6CFC2"/>
+    <path d="M62 62 L86 68 L90 88 L78 114 L70 110 L64 84 Z" fill="#D6CFC2"/>
+    <path d="M104 18 L142 16 L148 34 L134 43 L106 42 Z" fill="#D6CFC2"/>
+    <path d="M102 46 L140 46 L149 66 L138 102 L124 103 L116 78 L100 66 Z" fill="#D6CFC2"/>
+    <path d="M142 18 L216 20 L220 48 L198 70 L178 69 L162 58 L144 58 Z" fill="#D6CFC2"/>
+    <path d="M190 84 L218 84 L220 102 L195 104 Z" fill="#D6CFC2"/>
     ${pins.map(p => `<g>
-      <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="${p.c}" stroke="#FFFFFF" stroke-width="1"/>
-      <text x="${p.x}" y="${p.y + 2.4}" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="6.7" font-weight="700">${p.n}</text>
+      <circle cx="${p.x}" cy="${p.y}" r="6.3" fill="${p.c}" stroke="#FFFFFF" stroke-width="1.2"/>
+      <text x="${p.x}" y="${p.y + 2.7}" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="7.6" font-weight="800">${p.n}</text>
     </g>`).join('')}
-    <rect x="4" y="124" width="238" height="11" rx="2" fill="#FFFFFF" opacity="0.86"/>
-    <text x="123" y="132" text-anchor="middle" fill="#334155" font-family="Arial,sans-serif" font-size="6.9" font-weight="700">PINS 1–13 = ILLUSTRATED CARDS · DOTS = DISPATCHES 14–39</text>
+    <text x="8" y="116" fill="#BAE6FD" font-family="Arial,sans-serif" font-size="7.8" font-weight="700">STORY LOCATOR · PINS 1–12</text>
   </svg>`;
 }
 
-const col1 = DISPATCHES.slice(0, 13);
-const col2 = DISPATCHES.slice(13, 26);
-
 function renderDispatch(d) {
-  const shortSt = d.st === 'OFFICIAL' ? 'OFF' : d.st === 'CONFIRMED' ? 'CNF' : d.st === 'REPORTED' ? 'RPT' : 'CLM';
+  const s = d.st === 'OFFICIAL' ? 'OFF' : d.st === 'CONFIRMED' ? 'CNF' : d.st === 'REPORTED' ? 'RPT' : 'CLM';
   return `<div class="d-row">
     <span class="d-num" style="background:${d.c}">${d.n}</span>
-    <span class="d-txt"><b>${d.city}:</b> ${d.text} <span class="d-src">(${d.src})</span></span>
-    <span class="d-tag" style="${statusStyle(d.st)}">${shortSt}</span>
+    <span class="d-txt"><b>${d.city}</b> ${d.text} <span class="d-src">(${d.src})</span></span>
+    <span class="d-tag" style="${tagCss(d.st)}">${s}</span>
   </div>`;
 }
 
@@ -420,7 +313,7 @@ const html = `<!DOCTYPE html>
     width: 1024px;
     height: 1024px;
     overflow: hidden;
-    background: #FAF7F0;
+    background: #F7F4EC;
     color: #0F172A;
     font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -430,108 +323,63 @@ const html = `<!DOCTYPE html>
     height: 1024px;
     display: flex;
     flex-direction: column;
-    padding: 0 12px 7px 12px;
+    padding: 0 12px 8px 12px;
   }
-  .eyebrow {
+  .top-bar {
     margin: 0 -12px;
     padding: 4px 14px;
-    background: #0F172A;
+    background: #0B192C;
     color: #F8FAFC;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.45px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
   }
-  .eyebrow .gold { color: #FDE047; }
+  .top-bar .gold { color: #FACC15; }
   .masthead {
-    text-align: center;
-    padding: 4px 0 4px 0;
-    border-bottom: 2px solid #0F172A;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 2px 5px 2px;
   }
-  .masthead h1 {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 45px;
-    line-height: 1.02;
-    font-weight: 700;
-    letter-spacing: -0.6px;
-    color: #0F172A;
-  }
-  .masthead h1 .date-red { color: #991B1B; }
-  .masthead .deck {
-    margin-top: 2px;
-    font-size: 11.2px;
-    font-weight: 700;
-    color: #334155;
-  }
-  .stats-strip {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    border-bottom: 1.5px solid #0F172A;
-    background: #FFFDF9;
-  }
-  .stat-cell {
-    padding: 4px 6px;
-    border-right: 1px solid #CBD5E1;
-  }
-  .stat-cell:last-child { border-right: none; }
-  .stat-num {
+  .brand {
     font-family: Georgia, serif;
-    font-size: 16.5px;
+    font-size: 17px;
     font-weight: 700;
     line-height: 1.05;
-    color: #991B1B;
-  }
-  .stat-sub {
-    font-size: 8.5px;
-    color: #334155;
-    font-weight: 600;
-    line-height: 1.15;
-  }
-  .regions-row {
-    display: flex;
-    gap: 3px;
-    padding: 4px 0 3px 0;
-  }
-  .r-pill {
-    flex: 1;
-    text-align: center;
-    color: #FFFFFF;
-    font-size: 7.7px;
-    font-weight: 700;
-    padding: 2.5px 2px;
-    border-radius: 2px;
-    white-space: nowrap;
-  }
-  .utc-bar {
-    background: #1E293B;
-    color: #F8FAFC;
-    padding: 3.5px 7px;
-    border-radius: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 8px;
-    white-space: nowrap;
-    margin-bottom: 5px;
-  }
-  .utc-label {
-    background: #FACC15;
     color: #0F172A;
-    font-weight: 800;
-    padding: 1px 5px;
-    border-radius: 2px;
-    font-size: 7.6px;
+    border-right: 2px solid #CBD5E1;
+    padding-right: 10px;
   }
-  .utc-item b { color: #93C5FD; }
-  .hero-grid {
+  .brand span { color: #991B1B; }
+  .date-h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.8px;
+    color: #0F172A;
+  }
+  .date-h1 .red { color: #991B1B; }
+  .lead-strip {
+    margin: 0 -12px 6px -12px;
+    padding: 5px 14px;
+    background: #0F3D5E;
+    color: #FFFFFF;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.6px;
+    font-weight: 700;
+  }
+  .lead-strip b { color: #FDE047; }
+  .hero-row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 7px;
+    gap: 8px;
     margin-bottom: 6px;
   }
-  .card {
+  .hero-card {
     background: #FFFFFF;
     border: 1px solid #CBD5E1;
     border-radius: 4px;
@@ -539,151 +387,197 @@ const html = `<!DOCTYPE html>
     display: flex;
     flex-direction: column;
   }
-  .card-art { position: relative; line-height: 0; }
-  .num-badge {
+  .art-wrap { position: relative; line-height: 0; }
+  .id-pill {
     position: absolute;
-    top: 5px;
-    left: 5px;
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    color: #FFF;
-    font-size: 9.5px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1.2px solid #FFF;
+    top: 6px;
+    left: 6px;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 5px;
+    border-radius: 2px;
     line-height: 1;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.35);
   }
-  .card-body {
-    padding: 5px 7px 5px 7px;
+  .hero-txt {
+    padding: 6px 8px 6px 8px;
     display: flex;
     flex-direction: column;
     flex: 1;
   }
-  .meta-row {
+  .meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 2px;
   }
-  .kicker {
-    font-size: 7.8px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    color: #475569;
-  }
-  .st-badge {
-    font-size: 7.2px;
-    font-weight: 800;
-    padding: 0.5px 4px;
-    border-radius: 2px;
-  }
-  .hero-title {
+  .place { font-size: 9px; font-weight: 800; letter-spacing: 0.3px; }
+  .v-tag { font-size: 8px; font-weight: 800; padding: 1px 5px; border-radius: 2px; }
+  .h-title {
     font-family: Georgia, serif;
-    font-size: 13.8px;
+    font-size: 19px;
     font-weight: 700;
-    line-height: 1.13;
+    line-height: 1.08;
     color: #0F172A;
     margin-bottom: 3px;
   }
-  .hero-desc {
-    font-size: 9.1px;
+  .h-body {
+    font-size: 10.2px;
     line-height: 1.24;
     color: #334155;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
-  .hero-foot {
+  .h-foot {
     margin-top: auto;
+    font-size: 8.6px;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 3px;
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
     gap: 4px;
-    border-top: 1px dotted #E2E8F0;
-    padding-top: 2px;
-    font-size: 8px;
   }
-  .why { color: #991B1B; font-weight: 700; }
-  .src { color: #64748B; font-weight: 600; white-space: nowrap; }
-  .mid-grid {
+  .h-why { color: #991B1B; font-weight: 700; }
+  .h-src { color: #475569; font-weight: 700; white-space: nowrap; }
+  .tiles-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
   }
-  .mid-title {
-    font-family: Georgia, serif;
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.13;
+  .tile {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 4px;
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 7px;
+    align-items: center;
+  }
+  .tile-art { position: relative; line-height: 0; }
+  .tile-id {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    background: #FFFFFF;
     color: #0F172A;
-    margin-bottom: 2px;
+    font-size: 9.5px;
+    font-weight: 900;
+    padding: 1px 4px;
+    border-radius: 2px;
+    line-height: 1;
   }
-  .mid-desc {
-    font-size: 8.3px;
+  .t-title {
+    font-family: Georgia, serif;
+    font-size: 14.4px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #0F172A;
+    margin: 2px 0;
+  }
+  .t-body {
+    font-size: 9.4px;
     line-height: 1.2;
     color: #334155;
-    margin-bottom: 2px;
   }
-  .mid-src {
-    margin-top: auto;
-    font-size: 7.6px;
-    color: #64748B;
-    font-weight: 700;
-  }
-  .bottom-zone {
+  .stat-band {
+    margin: 0 -12px 6px -12px;
+    padding: 5px 14px;
+    background: #0F2439;
+    color: #F8FAFC;
     display: grid;
-    grid-template-columns: 246px minmax(0, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 8px;
+  }
+  .sb-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-right: 1px solid #334155;
+    padding-right: 6px;
+  }
+  .sb-item:last-child { border-right: none; padding-right: 0; }
+  .sb-num {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #FACC15;
+    white-space: nowrap;
+  }
+  .sb-lbl {
+    font-size: 8.6px;
+    line-height: 1.15;
+    color: #E2E8F0;
+    font-weight: 600;
+  }
+  .lower {
+    display: grid;
+    grid-template-columns: 234px minmax(0, 1fr);
+    gap: 9px;
     flex: 1;
     min-height: 0;
   }
-  .bottom-zone > div { min-width: 0; }
-  .sec-head {
-    font-size: 9.1px;
-    font-weight: 800;
-    letter-spacing: 0.35px;
-    color: #0F172A;
-    border-bottom: 1.5px solid #0F172A;
-    padding-bottom: 2px;
-    margin-bottom: 4px;
+  .lower > div { min-width: 0; }
+  .lower-head {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
+    margin-bottom: 4px;
+    border-bottom: 1.5px solid #0F172A;
+    padding-bottom: 2px;
   }
-  .sec-head span { color: #64748B; font-weight: 700; font-size: 7.8px; }
-  .legend-box {
-    margin-top: 4px;
+  .lower-head h2 {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .r-strip {
+    display: flex;
+    gap: 2.5px;
+    margin-bottom: 4px;
+  }
+  .r-chip {
+    font-size: 7.4px;
+    font-weight: 800;
+    color: #FFFFFF;
+    padding: 1.5px 4px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .utc-box {
+    margin-top: 5px;
     background: #FFFFFF;
     border: 1px solid #CBD5E1;
     border-radius: 3px;
-    padding: 4px 6px;
-    font-size: 7.5px;
-    line-height: 1.35;
-    color: #334155;
+    padding: 6px 7px;
+    font-size: 8.6px;
+    line-height: 1.42;
   }
-  .dispatches-cols {
+  .utc-box b.hd { color: #0F172A; font-size: 9px; display: block; margin-bottom: 2px; }
+  .utc-box span.tm { color: #991B1B; font-weight: 800; }
+  .d-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 7px;
+    gap: 8px;
   }
-  .dispatches-cols > div { min-width: 0; }
+  .d-grid > div { min-width: 0; }
   .d-row {
     display: flex;
     align-items: center;
-    gap: 3.5px;
-    padding: 1.6px 0;
-    border-bottom: 1px solid #ECE8DF;
-    font-size: 7.95px;
-    line-height: 1.2;
+    gap: 4px;
+    padding: 3.1px 0;
+    border-bottom: 1px solid #E5E0D5;
+    font-size: 9.35px;
+    line-height: 1.22;
   }
   .d-num {
-    min-width: 14px;
-    height: 13px;
+    min-width: 15px;
+    height: 14px;
     border-radius: 2px;
     color: #FFF;
-    font-size: 7.3px;
+    font-size: 7.8px;
     font-weight: 800;
     display: inline-flex;
     align-items: center;
@@ -696,128 +590,106 @@ const html = `<!DOCTYPE html>
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: #1E293B;
   }
-  .d-src { color: #64748B; font-weight: 600; }
+  .d-src { color: #64748B; font-size: 8.2px; }
   .d-tag {
-    font-size: 6.5px;
+    font-size: 7px;
     font-weight: 800;
-    padding: 0.5px 3px;
+    padding: 1px 3.5px;
     border-radius: 2px;
     flex-shrink: 0;
   }
-  .date-check {
+  .date-footer {
     margin-top: auto;
     background: #FFF5F5;
-    border: 1.2px solid #DC2626;
+    border: 1.3px solid #B91C1C;
     border-radius: 3px;
-    padding: 4px 7px;
-    font-size: 7.85px;
-    line-height: 1.28;
-    color: #1E293B;
+    padding: 4px 8px;
+    font-size: 8.3px;
+    line-height: 1.25;
+    color: #0F172A;
   }
-  .date-check b.dc {
-    color: #991B1B;
-    font-weight: 800;
-  }
+  .date-footer b.dc { color: #991B1B; font-weight: 900; }
 </style>
 </head>
 <body>
 <div class="page">
-  <div class="eyebrow">
-    <div>THE WORLD IN ONE DAY · GLOBAL FRONT PAGE</div>
-    <div><span class="gold">${totalStories} VERIFIED STORIES · 10 REGIONS · 18 BEATS</span> · EVERY STORY FROM THURSDAY 26 NOV 2026</div>
+  <div class="top-bar">
+    <div><span class="gold">${total} DATED STORIES · 10 REGIONS · 18 BEATS</span></div>
+    <div>THE WORLD’S NEWS OF ONE DAY · EVERY ITEM FROM THURSDAY 26 NOV 2026</div>
   </div>
 
   <div class="masthead">
-    <h1>Thursday <span class="date-red">26 November 2026</span></h1>
-    <div class="deck">Storm cuts power to 900,000+ Americans on Thanksgiving · Kuwait drone strike kills two Italians · EU budget talks stall as De Cos is backed for ECB</div>
+    <div class="brand">World <span>●</span><br/>Dispatch</div>
+    <div class="date-h1">Thursday <span class="red">26 November 2026</span></div>
   </div>
 
-  <div class="stats-strip">
-    ${STATS.map(s => `<div class="stat-cell"><div class="stat-num">${s.num}</div><div class="stat-sub">${s.sub}</div></div>`).join('')}
+  <div class="lead-strip">
+    <span><b>•</b> US storm cuts power to 900,000+</span>
+    <span><b>•</b> Drone strike kills 2 Italians in Kuwait</span>
+    <span><b>•</b> EU backs De Cos for ECB as budget stalls</span>
   </div>
 
-  <div class="regions-row">
-    ${VERIFIED_REGIONS_BAR.map(r => `<div class="r-pill" style="background:${r.color}">${r.label}</div>`).join('')}
-  </div>
-
-  <div class="utc-bar">
-    <span class="utc-label">THE DAY IN UTC</span>
-    ${TIMELINE.map(t => `<span class="utc-item"><b>${t.t}</b> ${t.e}</span>`).join(' · ')}
-  </div>
-
-  <div class="hero-grid">
-    ${HERO_CARDS.map(c => `<div class="card">
-      <div class="card-art">${c.svg}<div class="num-badge" style="background:${c.regionColor}">${c.num}</div></div>
-      <div class="card-body">
-        <div class="meta-row">
-          <span class="kicker" style="color:${c.regionColor}">${c.kicker}</span>
-          <span class="st-badge" style="${statusStyle(c.status)}">${c.status}</span>
+  <div class="hero-row">
+    ${HEROES.map(h => `<div class="hero-card">
+      <div class="art-wrap">${h.svg}<div class="id-pill">${h.id}</div></div>
+      <div class="hero-txt">
+        <div class="meta">
+          <span class="place" style="color:${h.color}">${h.place}</span>
+          <span class="v-tag" style="${tagCss(h.tag)}">${h.tag}</span>
         </div>
-        <div class="hero-title">${c.headline}</div>
-        <div class="hero-desc">${c.body}</div>
-        <div class="hero-foot"><span class="why">${c.why}</span><span class="src">${c.source}</span></div>
+        <div class="h-title">${h.title}</div>
+        <div class="h-body">${h.body}</div>
+        <div class="h-foot"><span class="h-why">${h.why}</span><span class="h-src">${h.src}</span></div>
       </div>
     </div>`).join('')}
   </div>
 
-  <div class="mid-grid">
-    ${GRID_CARDS.slice(0, 5).map(c => `<div class="card">
-      <div class="card-art">${c.svg}<div class="num-badge" style="background:${c.regionColor}">${c.num}</div></div>
-      <div class="card-body">
-        <div class="meta-row">
-          <span class="kicker" style="color:${c.regionColor}">${c.kicker}</span>
-          <span class="st-badge" style="${statusStyle(c.status)}">${c.status}</span>
+  <div class="tiles-grid">
+    ${TILES.map(t => `<div class="tile">
+      <div class="tile-art">${t.svg}<div class="tile-id">${t.id}</div></div>
+      <div>
+        <div class="meta">
+          <span class="place" style="color:${t.color}">${t.place}</span>
+          <span class="v-tag" style="${tagCss(t.tag)}">${t.tag}</span>
         </div>
-        <div class="mid-title">${c.headline}</div>
-        <div class="mid-desc">${c.body}</div>
-        <div class="mid-src">Source: ${c.source}</div>
+        <div class="t-title">${t.title}</div>
+        <div class="t-body">${t.body}</div>
       </div>
     </div>`).join('')}
   </div>
 
-  <div class="mid-grid">
-    ${GRID_CARDS.slice(5, 10).map(c => `<div class="card">
-      <div class="card-art">${c.svg}<div class="num-badge" style="background:${c.regionColor}">${c.num}</div></div>
-      <div class="card-body">
-        <div class="meta-row">
-          <span class="kicker" style="color:${c.regionColor}">${c.kicker}</span>
-          <span class="st-badge" style="${statusStyle(c.status)}">${c.status}</span>
-        </div>
-        <div class="mid-title">${c.headline}</div>
-        <div class="mid-desc">${c.body}</div>
-        <div class="mid-src">Source: ${c.source}</div>
-      </div>
-    </div>`).join('')}
+  <div class="stat-band">
+    ${STATS.map(s => `<div class="sb-item"><div class="sb-num">${s.num}</div><div class="sb-lbl">${s.label}</div></div>`).join('')}
   </div>
 
-  <div class="bottom-zone">
+  <div class="lower">
     <div>
-      <div class="sec-head">WHERE IT HAPPENED <span>10 REGIONS</span></div>
-      ${worldMapSvg()}
-      <div class="legend-box">
-        <b>VERIFICATION:</b>
-        <span class="d-tag" style="${statusStyle('OFFICIAL')}">OFF</span> authority/court ·
-        <span class="d-tag" style="${statusStyle('CONFIRMED')}">CNF</span> 2+ outlets ·
-        <span class="d-tag" style="${statusStyle('REPORTED')}">RPT</span> 1 outlet ·
-        <span class="d-tag" style="${statusStyle('CLAIM')}">CLM</span> unverified claim.<br/>
-        <b>CRAFT:</b> Original vector scenes &amp; map built in code for this edition.
+      ${locatorMapSvg()}
+      <div class="utc-box">
+        <b class="hd">THE DAY IN UTC (26 NOV)</b>
+        <span class="tm">00:50</span> BOK hikes to 3.25% · <span class="tm">04:20</span> Kyiv &amp; Odesa hit<br/>
+        <span class="tm">07:45</span> Bangkok blast · <span class="tm">09:30</span> UK migration 77k<br/>
+        <span class="tm">15:19</span> Kuwait strike · <span class="tm">18:27</span> ISS Progress 97<br/>
+        <span class="tm">23:35</span> EU picks De Cos; defers €1.58tn budget
       </div>
     </div>
     <div>
-      <div class="sec-head">ALSO ON THURSDAY 26 NOVEMBER — 26 MORE SOURCED DISPATCHES <span>STORIES 14–39 · ONE EVENT PER LINE</span></div>
-      <div class="dispatches-cols">
-        <div>${col1.map(renderDispatch).join('')}</div>
-        <div>${col2.map(renderDispatch).join('')}</div>
+      <div class="lower-head">
+        <h2>Also on Thursday</h2>
+        <div class="r-strip">${REGION_PILLS.map(p => `<span class="r-chip" style="background:${p.c}">${p.label}</span>`).join('')}</div>
+      </div>
+      <div class="d-grid">
+        <div>${DISPATCHES.slice(0, 12).map(renderDispatch).join('')}</div>
+        <div>${DISPATCHES.slice(12, 24).map(renderDispatch).join('')}</div>
       </div>
     </div>
   </div>
 
-  <div class="date-check">
-    <b class="dc">DATE CHECK (STRICT 26 NOV 2026):</b> Every story above happened or was first reported on Thursday 26 November 2026 (00:00–23:59 UTC / local).
-    <b>Excluded as Wednesday 25 Nov (earlier news):</b> USTR’s initial 14-economy tariff unveiling (26 Nov = formal protests by Brazil, China &amp; Japan), Shenzhou-24 / Pakistani astronaut docking at Tiangong, Kospi −6.2% chip rout, Australia–Solomons pact, UK +26% energy cap, Ras Tanura drone attack, Dhaka’s ৳17,000 wage vote (26 Nov = 400 factories shut), Giza tanker crash itself (26 Nov = driver’s arrest), Macy’s postponement announcement (26 Nov = storm &amp; 900k+ blackouts).
-    <b>Not yet (27–28 Nov):</b> Norse Atlantic bankruptcy, NZ special-vote majority loss, Saturday’s rescheduled Macy’s parade.
+  <div class="date-footer">
+    <b class="dc">DATE CHECK:</b> Every story above happened or was first reported on <b>Thursday 26 Nov 2026</b>.
+    <b>Left out as 25 Nov (earlier):</b> USTR’s initial 14-nation tariff unveiling (26 Nov = protests), Shenzhou-24 Tiangong docking, Kospi −6.2% fall, Australia–Solomons pact, UK +26% energy cap, Ras Tanura drones, Dhaka’s ৳17,000 vote (26 Nov = 400 plants shut), Giza crash itself (26 Nov = arrest), Macy’s delay announcement.
+    <b>Not yet (27–28 Nov):</b> Norse Atlantic bankruptcy, NZ special-vote loss, Saturday’s parade. · <b>Tags:</b> OFF authority · CNF 2+ outlets · RPT 1 outlet · CLM claim.
   </div>
 </div>
 </body>
